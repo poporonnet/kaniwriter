@@ -34,21 +34,21 @@ export const SourceCodeTab = ({ sourceCode, disable }: CodeProps) => {
       <Button
         variant="subtle"
         onClick={() => setIsOpen(!isOpen)}
-        h="2.2rem"
+        h="2.25rem"
         bg={disable ? "transparent" : ""}
         disabled={disable}
         pt={6}
         pb={6}
       >
-        <Title c="primary.5" size="1rem">
+        <Title c={disable ? "neutral.4" : "primary.5"} size="1rem">
           {isOpen ? t("ソースコードを非表示") : t("ソースコードを表示")}
         </Title>
       </Button>
 
       {isOpen && (
-        <Box ref={scroll} pos="relative" mt="lg" w="100%">
+        <Box ref={scroll} pos="relative" mt="1rem" w="100%">
           <SourceCodeCopyButton text={sourceCode} />
-          <Box mah="24rem" style={{ overflow: "auto" }}>
+          <Box mah="30rem" style={{ overflow: "auto" }}>
             <CodeHighlight
               code={sourceCode}
               background="neutral.0"
@@ -63,9 +63,9 @@ export const SourceCodeTab = ({ sourceCode, disable }: CodeProps) => {
                   backgroundColor: "#fff",
                   overflow: "auto",
                   marginTop: "1rem",
+                  fontFamily: '"Noto Sans Mono", monospace',
                 },
               }}
-              ff='"Noto Sans Mono", monospace'
               fz="16px"
               withCopyButton={false}
             />

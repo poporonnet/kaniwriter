@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build:ceres": "NODE_OPTIONS=--max-old-space-size=4096 vite build",
     "preview": "vite preview",
     "check": "tsc && biome check --write",
     "ci": "tsc && biome ci"

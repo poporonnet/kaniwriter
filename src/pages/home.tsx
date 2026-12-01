@@ -1,4 +1,4 @@
-import { Box } from "@mui/joy";
+import { Flex, Stack } from "@mantine/core";
 import { CommandInput } from "components/CommandInput";
 import { Log } from "components/Log";
 import { SourceCodeTab } from "components/SourceCodeTab";
@@ -91,41 +91,14 @@ export const Home = () => {
   return (
     <>
       <UnsupportedBrowserModal defaultOpen={!isSupported} />
-      <Box
-        sx={{
-          display: "flex",
-          width: "100%",
-          minWidth: "30rem",
-          maxWidth: "65rem",
-          flexGrow: "1",
-          gap: "1rem",
-          alignSelf: "center",
-          minHeight: "35rem",
-        }}
-      >
-        <Box
-          sx={{
-            width: "15rem",
-            minWidth: "15rem",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "1.5rem",
-          }}
-        >
+      <Flex w="100%" miw="30rem" maw="65rem" mih="35rem" flex={1} gap="1rem">
+        <Stack w="15rem" miw="15rem" gap="1.5rem" align="center">
           <CompilerCard />
           <TargetSelector />
           <OptionList />
-        </Box>
-        <Box
-          sx={{
-            minWidth: "25rem",
-            display: "flex",
-            flexDirection: "column",
-            flexGrow: "1",
-            gap: "1rem",
-          }}
-        >
+        </Stack>
+
+        <Stack miw="25rem" flex={1} gap="1rem">
           <Log log={log} autoScroll={option.autoScroll} />
           <ControlButtons />
           <CommandInput
@@ -133,8 +106,8 @@ export const Home = () => {
               method.sendCommand(command, { force: true, ignoreResponse: true })
             }
           />
-        </Box>
-      </Box>
+        </Stack>
+      </Flex>
       <SourceCodeTab sourceCode={sourceCode} disable={!id} />
     </>
   );

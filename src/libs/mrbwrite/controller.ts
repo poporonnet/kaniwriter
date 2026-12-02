@@ -1,10 +1,10 @@
 import { calculateCrc8 } from "../../utils/calculateCrc8";
 import { green, red } from "../color";
-import { Failure, Result, Success } from "../result";
-import { MrbwriteMiddleware } from "./middleware";
-import { MrbwriteProfile } from "./profile";
+import { Failure, type Result, Success } from "../result";
+import type { MrbwriteMiddleware } from "./middleware";
+import type { MrbwriteProfile } from "./profile";
 
-export const targets = ["ESP32", "RBoard"] as const;
+export const targets = ["ESP32", "RBoard", "RP2040"] as const;
 export type Target = (typeof targets)[number];
 
 type Logger = (message: string, ...params: unknown[]) => void;
@@ -87,6 +87,12 @@ export class MrbwriteController<
     }
 
     this.handleText(`\r\n${green("> connection established.")}\r\n`);
+
+    // FIXME: 仮実装なので直す
+    if (this.middleware.getProfile()?.name === "RP2040") {
+      await this.sendBreak();
+    }
+
     return Success.value(null);
   }
 
@@ -157,7 +163,7 @@ export class MrbwriteController<
       );
 
       await this.sinkClosed?.catch((reason) => {
-        if (reason == abortReason) return;
+        if (reason === abortReason) return;
 
         this.handleText(`\r\n${red("> port closed unexpectedly.")}\r\n`);
         throw reason;
@@ -213,7 +219,7 @@ export class MrbwriteController<
   }
 
   async writeCode(
-    binary: Uint8Array,
+    binaries: Uint8Array[],
     option?: Partial<{ execute: boolean; autoVerify: boolean }>
   ): Promise<Result<string, Error>> {
     if (!this.middleware.isConnected()) {
@@ -229,16 +235,18 @@ export class MrbwriteController<
     if (clearRes.isFailure()) return clearRes;
 
     this.log("Clear", clearRes);
-    const writeSizeRes = await this.sendCommand(`write ${binary.byteLength}`);
-    if (writeSizeRes.isFailure()) return writeSizeRes;
+    for (const binary of binaries) {
+      const writeSizeRes = await this.sendCommand(`write ${binary.byteLength}`);
+      if (writeSizeRes.isFailure()) return writeSizeRes;
 
-    const writeRes = await this.sendData(binary);
-    if (writeRes.isFailure()) return writeRes;
-    if (writeRes.value.startsWith("-"))
-      return Failure.error("Failed to write.");
+      const writeRes = await this.sendData(binary);
+      if (writeRes.isFailure()) return writeRes;
+      if (writeRes.value.startsWith("-"))
+        return Failure.error("Failed to write.");
+    }
 
     if (option?.autoVerify) {
-      const verifyRes = await this.verify(binary);
+      const verifyRes = await this.verify(binaries[0]); // FIXME: 複数ファイルでの verify をどうするか決める
       if (verifyRes.isFailure()) {
         return Failure.error("Failed to verify.");
       }
@@ -247,7 +255,15 @@ export class MrbwriteController<
     if (option?.execute) {
       await this.sendCommand("execute");
     }
-    return Success.value(writeRes.value);
+    return Success.value("");
+  }
+
+  async sendBreak(): Promise<void> {
+    this.handleText(`\r\n${green("> send break signal.")}\r\n`);
+    const res = await this.middleware.sendBreak?.();
+    if (res?.isFailure()) {
+      console.warn(res.error);
+    }
   }
 
   private async sendData(
@@ -391,7 +407,7 @@ export class MrbwriteController<
       for (const idx of [...chunks.map((_, i) => i)]) {
         await writer.ready;
         await writer.write(chunks[idx]);
-        if (idx == chunks.length - 1) break;
+        if (idx === chunks.length - 1) break;
 
         await sleep(waitTimeMs);
       }

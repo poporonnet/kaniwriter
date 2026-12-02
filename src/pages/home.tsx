@@ -1,19 +1,24 @@
 import { Flex, Stack } from "@mantine/core";
-import { CommandInput } from "components/CommandInput";
-import { Log } from "components/Log";
-import { SourceCodeTab } from "components/SourceCodeTab";
-import { UnsupportedBrowserModal } from "components/UnsupportedBrowserModal";
-import { useCompiler } from "hooks/useCompiler";
-import { useControlButtons } from "hooks/useControlButtons";
-import { useMrbwrite } from "hooks/useMrbwrite";
-import { useOption } from "hooks/useOption";
-import { useQuery } from "hooks/useQuery";
-import { useTarget } from "hooks/useTarget";
-import { Target } from "libs/mrbwrite/controller";
-import { serialMiddleware } from "libs/mrbwrite/middleware";
-import { esp32, MrbwriteProfile, rboard } from "libs/mrbwrite/profile";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CommandInput } from "#/components/CommandInput";
+import { Log } from "#/components/Log";
+import { SourceCodeTab } from "#/components/SourceCodeTab";
+import { UnsupportedBrowserModal } from "#/components/UnsupportedBrowserModal";
+import { useCompiler } from "#/hooks/useCompiler";
+import { useControlButtons } from "#/hooks/useControlButtons";
+import { useMrbwrite } from "#/hooks/useMrbwrite";
+import { useOption } from "#/hooks/useOption";
+import { useQuery } from "#/hooks/useQuery";
+import { useTarget } from "#/hooks/useTarget";
+import type { Target } from "#/libs/mrbwrite/controller";
+import { serialMiddleware } from "#/libs/mrbwrite/middleware";
+import {
+  esp32,
+  type MrbwriteProfile,
+  rboard,
+  rp2040,
+} from "#/libs/mrbwrite/profile";
 
 export const Home = () => {
   const { i18n } = useTranslation("ns1");
@@ -29,6 +34,8 @@ export const Home = () => {
         return esp32;
       case "RBoard":
         return rboard;
+      case "RP2040":
+        return rp2040;
     }
   }, []);
   const [TargetSelector, { target }] = useTarget((target) =>
@@ -65,18 +72,29 @@ export const Home = () => {
     startConnection
   );
 
+  const [sourceCodeOpened, setSourceCodeOpened] = useState(false);
+
   useEffect(() => {
     if (!option.autoConnect) return;
 
     const tryAutoConnect = async () => {
       const ports = await navigator.serial.getPorts();
-      console.log(ports);
-      if (ports.length == 0) return;
+      const port = ports.filter((port) => port.connected).at(0);
+      if (!port) return;
 
-      startConnection(async () => ports[0]);
+      startConnection(async () => port);
     };
-
     tryAutoConnect();
+
+    const onConnect = (event: Event) => {
+      const port = event.target;
+      if (!(port instanceof SerialPort)) return;
+
+      startConnection(async () => port);
+    };
+    navigator.serial.addEventListener("connect", onConnect);
+
+    return () => navigator.serial.removeEventListener("connect", onConnect);
   }, [option.autoConnect, startConnection]);
 
   useEffect(() => {
@@ -86,14 +104,14 @@ export const Home = () => {
     i18n.changeLanguage(locale);
   }, [i18n]);
 
-  // WebSerialAPIに対応するブラウザかどうかを確認
-  const isSupported = "serial" in navigator;
+  // Web Serial API および Uint8Array.fromBase64 に対応するブラウザかどうかを確認
+  const isSupported = "serial" in navigator && "fromBase64" in Uint8Array;
   return (
     <>
       <UnsupportedBrowserModal defaultOpen={!isSupported} />
       <Flex w="100%" miw="30rem" maw="65rem" mih="35rem" flex={1} gap="1rem">
         <Stack w="15rem" miw="15rem" gap="1.5rem" align="center">
-          <CompilerCard />
+          <CompilerCard onClickOpenError={() => setSourceCodeOpened(true)} />
           <TargetSelector />
           <OptionList />
         </Stack>
@@ -101,14 +119,37 @@ export const Home = () => {
         <Stack miw="25rem" flex={1} gap="1rem">
           <Log log={log} autoScroll={option.autoScroll} />
           <ControlButtons />
-          <CommandInput
-            onSubmit={(command) =>
-              method.sendCommand(command, { force: true, ignoreResponse: true })
-            }
-          />
+          <Flex gap="1rem" justify="right">
+            <CommandInput
+              onSubmit={(command) =>
+                method.sendCommand(command, {
+                  force: true,
+                  ignoreResponse: true,
+                })
+              }
+            />
+            {target === "RP2040" && (
+              <Button
+                onClick={() => method.sendBreak()}
+                variant="outlined"
+                color="neutral"
+                size="sm"
+              >
+                Break
+              </Button>
+            )}
+          </Flex>
         </Stack>
       </Flex>
-      <SourceCodeTab sourceCode={sourceCode} disable={!id} />
+      <SourceCodeTab
+        source={{
+          code: sourceCode.at(0) ?? "",
+          error: compileStatus.errorBody,
+        }}
+        opened={sourceCodeOpened}
+        toggle={() => setSourceCodeOpened((prev) => !prev)}
+        disable={!id}
+      />
     </>
   );
 };

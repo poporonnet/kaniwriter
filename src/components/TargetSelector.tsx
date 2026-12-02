@@ -1,13 +1,14 @@
 import { Box, Button, Group, Image, Text, ThemeIcon } from "@mantine/core";
-import { Target } from "libs/mrbwrite/controller";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
   MdDeveloperBoard as DeveloperBoardIcon,
   MdNorthWest as NorthWestIcon,
 } from "react-icons/md";
+import type { Target } from "#/libs/mrbwrite/controller";
 import ESP32 from "/images/ESP32.webp";
 import RBoard from "/images/Rboard.webp";
+import RP2040 from "/images/rp2040.webp";
 import { TargetSelectModal } from "./TargetSelectModal";
 
 export const targets = [
@@ -18,6 +19,10 @@ export const targets = [
   {
     title: "ESP32",
     image: ESP32,
+  },
+  {
+    title: "RP2040",
+    image: RP2040,
   },
 ] as const satisfies readonly { title: Target; image: string }[];
 

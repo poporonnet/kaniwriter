@@ -1,6 +1,6 @@
 import { Image, Radio, Text, ThemeIcon } from "@mantine/core";
-import { Target } from "libs/mrbwrite/controller";
 import { MdCheckCircle as CheckCircleIcon } from "react-icons/md";
+import type { Target } from "#/libs/mrbwrite/controller";
 
 type TargetCardProps = {
   title: Target;

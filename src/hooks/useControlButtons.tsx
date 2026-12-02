@@ -1,15 +1,15 @@
-import { ControlButtons } from "components/ControlButtons";
-import { MrbwriteController, Target } from "libs/mrbwrite/controller";
-import { MrbwriteMiddleware } from "libs/mrbwrite/middleware";
-import { ComponentType } from "react";
-import { CompileStatus } from "./useCompile";
-import { Method } from "./useMrbwrite";
-import { Option } from "./useOption";
+import type { ComponentType } from "react";
+import { ControlButtons } from "#/components/ControlButtons";
+import type { MrbwriteController, Target } from "#/libs/mrbwrite/controller";
+import type { MrbwriteMiddleware } from "#/libs/mrbwrite/middleware";
+import type { CompileStatus } from "./useCompile";
+import type { Method } from "./useMrbwrite";
+import type { Option } from "./useOption";
 
 type UseControlButtons = [buttons: ComponentType];
 
 export const useControlButtons = (
-  code: Uint8Array | undefined,
+  code: Uint8Array[] | undefined,
   target: Target | undefined,
   compileStatus: CompileStatus,
   option: Option,
@@ -38,7 +38,7 @@ export const useControlButtons = (
             !mrbwriteController.isWriteMode,
         }}
         verify={{
-          onClick: () => code && method.verify(code),
+          onClick: () => code?.at(0) && method.verify(code[0]),
           disabled:
             compileStatus.status !== "success" ||
             !mrbwriteController.isWriteMode,

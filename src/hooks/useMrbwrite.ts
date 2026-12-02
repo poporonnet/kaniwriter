@@ -1,8 +1,8 @@
-import { MrbwriteController } from "libs/mrbwrite/controller";
-import { MrbwriteMiddleware } from "libs/mrbwrite/middleware";
-import { Result, Success } from "libs/result";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { MrbwriteController } from "#/libs/mrbwrite/controller";
+import type { MrbwriteMiddleware } from "#/libs/mrbwrite/middleware";
+import { type Result, Success } from "#/libs/result";
 import { useNotify } from "./useNotify";
 
 export type Method<Middleware extends MrbwriteMiddleware<unknown>> = {
@@ -22,6 +22,7 @@ export type Method<Middleware extends MrbwriteMiddleware<unknown>> = {
   verify: (
     ...props: Parameters<MrbwriteController<Middleware>["verify"]>
   ) => Promise<Result<void, Error>>;
+  sendBreak: () => Promise<void>;
 };
 
 type UseMrbwrite<Middleware extends MrbwriteMiddleware<unknown>> = {
@@ -39,8 +40,7 @@ export const useMrbwrite = <Target>(
   const [t] = useTranslation("ns1");
   const notify = useNotify();
 
-  // インスタンスは1つだけ作られる
-  // biome-ignore lint: correctness/useExhaustiveDependencies
+  // biome-ignore lint/correctness/useExhaustiveDependencies: インスタンスは1つだけ作られる
   const connector = useMemo(() => new MrbwriteController(...params), []);
 
   const notifyError = useCallback(
@@ -174,6 +174,11 @@ export const useMrbwrite = <Target>(
     [connector, notify, notifyError]
   );
 
+  const sendBreak = useCallback(
+    async () => await connector.sendBreak(),
+    [connector.sendBreak]
+  );
+
   const method = useMemo(
     (): Method<Middleware> => ({
       connect,
@@ -184,6 +189,7 @@ export const useMrbwrite = <Target>(
       sendCommand,
       writeCode,
       verify,
+      sendBreak,
     }),
     [
       connect,
@@ -194,6 +200,7 @@ export const useMrbwrite = <Target>(
       sendCommand,
       writeCode,
       verify,
+      sendBreak,
     ]
   );
 

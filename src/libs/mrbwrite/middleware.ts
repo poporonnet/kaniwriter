@@ -1,5 +1,5 @@
-import { Result } from "libs/result";
-import { MrbwriteProfile } from "./profile";
+import type { Result } from "#/libs/result";
+import type { MrbwriteProfile } from "./profile";
 
 export interface MrbwriteMiddleware<Device> {
   getProfile(): MrbwriteProfile | undefined;
@@ -19,6 +19,9 @@ export interface MrbwriteMiddleware<Device> {
   getWritable(): Result<WritableStream<Uint8Array>, Error>;
 
   cancel(): Promise<Result<void, Error>>;
+
+  // FIXME: 仮実装
+  sendBreak?(): Promise<Result<void, Error>>;
 }
 
 export { serialMiddleware } from "./middlewares/serial";

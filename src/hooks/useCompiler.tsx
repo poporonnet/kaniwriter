@@ -1,19 +1,19 @@
-import { CompilerCard } from "components/CompilerCard";
 import {
-  ComponentType,
+  type ComponentType,
   useCallback,
   useEffect,
   useMemo,
   useState,
 } from "react";
+import { CompilerCard } from "#/components/CompilerCard";
 import { type CompileStatus, useCompile } from "./useCompile";
-import { useVersions, Version } from "./useVersions";
+import { useVersions, type Version } from "./useVersions";
 
 type UseCompiler = [
-  card: ComponentType,
+  card: ComponentType<{ onClickOpenError: () => void }>,
   {
-    code: Uint8Array | undefined;
-    sourceCode: string;
+    code: Uint8Array[] | undefined;
+    sourceCode: string[];
     compileStatus: CompileStatus;
   },
 ];
@@ -21,8 +21,8 @@ type UseCompiler = [
 export const useCompiler = (id: string | undefined): UseCompiler => {
   const [version, setVersion] = useState<Version | undefined>();
   const [versions, getVersionsStatus] = useVersions();
-  const [code, setCode] = useState<Uint8Array>();
-  const [sourceCode, setSourceCode] = useState<string>("");
+  const [code, setCode] = useState<Uint8Array[]>();
+  const [sourceCode, setSourceCode] = useState<string[]>([]);
   const [compileStatus, compile] = useCompile(id, setCode, setSourceCode);
 
   const onChangeVersion = useCallback(
@@ -40,7 +40,7 @@ export const useCompiler = (id: string | undefined): UseCompiler => {
   );
 
   useEffect(() => {
-    if (getVersionsStatus != "success") return;
+    if (getVersionsStatus !== "success") return;
     const version =
       localStorage.getItem("compilerVersion") ||
       import.meta.env.VITE_COMPILER_VERSION_FALLBACK;
@@ -49,13 +49,14 @@ export const useCompiler = (id: string | undefined): UseCompiler => {
   }, [versions, getVersionsStatus, onChangeVersion]);
 
   return [
-    () => (
+    ({ onClickOpenError }: { onClickOpenError: () => void }) => (
       <CompilerCard
         versions={versions}
         getVersionsStatus={getVersionsStatus}
         version={version}
         compileStatus={compileStatus}
         onChangeVersion={onChangeVersion}
+        onClickOpenError={onClickOpenError}
       />
     ),
     results,

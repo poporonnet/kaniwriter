@@ -1,8 +1,8 @@
 import { useMantineTheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { NotificationIcon } from "components/NotificationIcon";
 import { useCallback } from "react";
-import type { Notification } from "src/types/notification";
+import { NotificationIcon } from "#/components/NotificationIcon";
+import type { Notification } from "#/types/notification";
 
 export const useNotify = () => {
   const theme = useMantineTheme();

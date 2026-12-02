@@ -1,6 +1,5 @@
-import Base64 from "base64-js";
 import { useCallback, useState } from "react";
-import { Version } from "./useVersions";
+import type { Version } from "./useVersions";
 
 export type CompileStatus = {
   status: "idle" | "compile" | "success" | "error";
@@ -9,7 +8,7 @@ export type CompileStatus = {
 };
 type Compile = (version: Version) => void;
 type CompileResponse =
-  | { status: "ok"; binary: string } // `200 OK` コンパイル成功
+  | { status: "ok"; binary: string | string[] } // `200 OK` コンパイル成功
   | { status: "error"; error: string } // `200 OK` コンパイル失敗
   | {
       status: "invalid id" | "unknown compiler version";
@@ -17,13 +16,13 @@ type CompileResponse =
     } // `400 Bad Request`
   | { status: "failed to compile"; id: "" }; //`500 Internal Error`
 type CodeResponse = {
-  code: string;
+  code: string | string[];
 };
 
 export const useCompile = (
   id: string | undefined,
-  setCode: (code: Uint8Array) => void,
-  setSourceCode: (sourceCode: string) => void
+  setCode: (code: Uint8Array[]) => void,
+  setSourceCode: (sourceCode: string[]) => void
 ): [status: CompileStatus, compile: Compile] => {
   const [status, setStatus] = useState<CompileStatus>({
     status: "idle",
@@ -56,8 +55,11 @@ export const useCompile = (
 
       // レスポンスから、送信したmruby/cのソースコードを抽出
       const codeResult = (await codeResponse.json()) as CodeResponse;
+      const decoder = new TextDecoder();
       setSourceCode(
-        new TextDecoder().decode(Base64.toByteArray(codeResult.code))
+        [codeResult.code]
+          .flat()
+          .map((code) => decoder.decode(Uint8Array.fromBase64(code)))
       );
 
       setStatus({ status: "compile" });
@@ -76,7 +78,7 @@ export const useCompile = (
 
       const compileResult: CompileResponse =
         (await compileResponse.json()) as CompileResponse;
-      if (compileResult.status == "error") {
+      if (compileResult.status === "error") {
         setStatus({
           status: "error",
           errorName: "compile failed",
@@ -84,12 +86,16 @@ export const useCompile = (
         });
         return;
       }
-      if (compileResult.status != "ok") {
+      if (compileResult.status !== "ok") {
         setStatus({ status: "error", errorName: compileResult.status });
         return;
       }
 
-      setCode(Base64.toByteArray(compileResult.binary));
+      setCode(
+        [compileResult.binary]
+          .flat()
+          .map((binary) => Uint8Array.fromBase64(binary))
+      );
       setStatus({ status: "success" });
     },
     [id, setCode, setSourceCode]

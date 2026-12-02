@@ -39,6 +39,7 @@ export const Log = (props: { log: string[]; autoScroll: boolean }) => {
         <>
           {ansiToJson(log, { remove_empty: true }).map((entry, index) => (
             <Text
+              // biome-ignore lint/suspicious/noArrayIndexKey: 適切なkeyが設定できない
               key={`log-${index}`}
               c={entry.fg ? `rgb(${entry.fg})` : "inherit"}
               bg={entry.bg ? `rgb(${entry.bg})` : "inherit"}

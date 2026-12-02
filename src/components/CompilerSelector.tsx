@@ -1,7 +1,7 @@
 import { Select, Text, ThemeIcon } from "@mantine/core";
-import { Version } from "hooks/useVersions";
 import { useTranslation } from "react-i18next";
 import { MdUnfoldMore as UnfoldMoreIcon } from "react-icons/md";
+import type { Version } from "#/hooks/useVersions";
 
 type Props = {
   versions: Version[];

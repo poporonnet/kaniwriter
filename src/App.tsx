@@ -1,17 +1,17 @@
 import "../i18n/i18n";
 import { CodeHighlightAdapterProvider } from "@mantine/code-highlight";
 import {
-  CSSVariablesResolver,
+  type CSSVariablesResolver,
   createTheme,
   MantineProvider,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import { CssBaseline } from "@mui/joy";
 import { CssVarsProvider, extendTheme } from "@mui/joy/styles";
-import { Home } from "pages/home";
 import { IconContext } from "react-icons";
-import { Layout } from "./layouts/layout";
-import { shikiAdapter } from "./utils/shikiAdapter";
+import { Layout } from "#/layouts/layout";
+import { Home } from "#/pages/home";
+import { shikiAdapter } from "#/utils/shikiAdapter";
 import "@mantine/core/styles.css";
 import "@mantine/code-highlight/styles.css";
 import "@mantine/notifications/styles.css";

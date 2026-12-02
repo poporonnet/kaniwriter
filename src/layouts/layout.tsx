@@ -1,6 +1,6 @@
 import { AppShell } from "@mantine/core";
-import { Header } from "components/Header";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Header } from "#/components/Header";
 
 export const Layout = ({ children }: { children: ReactNode }) => (
   <AppShell

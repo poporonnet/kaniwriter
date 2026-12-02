@@ -1,24 +1,48 @@
 import { CodeHighlight } from "@mantine/code-highlight";
 import { Box, Button, Card, Title } from "@mantine/core";
-import { SourceCodeCopyButton } from "components/SourceCodeCopyButton";
-import { useCallback, useState } from "react";
+import { transformerNotationErrorLevel } from "@shikijs/transformers";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SourceCodeCopyButton } from "#/components/SourceCodeCopyButton";
+import { embedError } from "#/utils/shikiEmbedError";
+import { transformerErrorMessage } from "#/utils/shikiTransformer";
 
 interface CodeProps {
-  sourceCode: string;
+  source: { code: string; error?: string };
+  opened: boolean;
+  toggle: () => void;
   disable: boolean;
 }
 
-export const SourceCodeTab = ({ sourceCode, disable }: CodeProps) => {
+export const SourceCodeTab = ({
+  source,
+  opened,
+  toggle,
+  disable,
+}: CodeProps) => {
+  const [t] = useTranslation();
+
   const scroll = useCallback((instance: HTMLDivElement | null) => {
     instance?.scrollIntoView({
       behavior: "smooth",
       block: "end",
     });
   }, []);
-  // 送信したmruby/cのソースコードを表示するかどうか
-  const [isOpen, setIsOpen] = useState(false);
-  const [t] = useTranslation();
+  // ソースコードをシンタックスハイライト付きのHTMLに変換
+  useEffect(() => {
+    if (!highlighter) return;
+    const code = embedError(source.code, source.error ?? ""); // エラーメッセージをソースコードに埋め込む
+    const html = highlighter.codeToHtml(code, {
+      lang: "ruby",
+      theme: "github-light",
+      mergeWhitespaces: false,
+      transformers: [
+        transformerNotationErrorLevel(),
+        transformerErrorMessage(),
+      ],
+    });
+    setHtml(html);
+  }, [source.code, source.error, highlighter]);
 
   return (
     <Card
@@ -26,14 +50,14 @@ export const SourceCodeTab = ({ sourceCode, disable }: CodeProps) => {
       miw="41rem"
       maw="65rem"
       w="100%"
-      mb={isOpen ? "2rem" : "0"}
+      mb={opened ? "2rem" : "0"}
       withBorder
-      bdrs={isOpen ? "16px" : "16px 16px 0px 0px"}
+      bdrs={opened ? "16px" : "16px 16px 0px 0px"}
       bd="1px solid neutral.3"
     >
       <Button
         variant="subtle"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggle}
         h="2.25rem"
         bg={disable ? "transparent" : ""}
         disabled={disable}
@@ -41,16 +65,16 @@ export const SourceCodeTab = ({ sourceCode, disable }: CodeProps) => {
         pb={6}
       >
         <Title c={disable ? "neutral.4" : "primary.5"} size="1rem">
-          {isOpen ? t("ソースコードを非表示") : t("ソースコードを表示")}
+          {opened ? t("ソースコードを非表示") : t("ソースコードを表示")}
         </Title>
       </Button>
 
-      {isOpen && (
+      {opened && (
         <Box ref={scroll} pos="relative" mt="1rem" w="100%">
-          <SourceCodeCopyButton text={sourceCode} />
+          <SourceCodeCopyButton text={source.code} />
           <Box mah="30rem" style={{ overflow: "auto" }}>
             <CodeHighlight
-              code={sourceCode}
+              code={source.code}
               background="neutral.0"
               codeColorScheme="github-light"
               language="ruby"

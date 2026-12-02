@@ -1,7 +1,7 @@
 import { Box, Stack, Text } from "@mantine/core";
-import { CompileStatus as CompileStatusType } from "hooks/useCompile";
-import { Status as GetVersionsStatus, Version } from "hooks/useVersions";
 import { useTranslation } from "react-i18next";
+import type { CompileStatus as CompileStatusType } from "#/hooks/useCompile";
+import type { Status as GetVersionsStatus, Version } from "#/hooks/useVersions";
 import { CompilerSelector } from "./CompilerSelector";
 import { CompileStatus } from "./CompileStatus";
 
@@ -11,12 +11,14 @@ export const CompilerCard = ({
   version,
   compileStatus,
   onChangeVersion,
+  onClickOpenError,
 }: {
   versions: Version[];
   getVersionsStatus: GetVersionsStatus;
   version: Version | undefined;
   compileStatus: CompileStatusType;
   onChangeVersion: (version: Version) => void;
+  onClickOpenError: () => void;
 }) => {
   const [t] = useTranslation();
 
@@ -31,7 +33,7 @@ export const CompilerCard = ({
       style={{
         border: "1px solid",
         borderColor:
-          getVersionsStatus == "error" || compileStatus.status == "error"
+          getVersionsStatus === "error" || compileStatus.status === "error"
             ? "red"
             : "lightgrey",
       }}
@@ -43,18 +45,19 @@ export const CompilerCard = ({
         <CompilerSelector
           versions={versions.sort()}
           version={version || ""}
-          disabled={getVersionsStatus != "success"}
+          disabled={getVersionsStatus !== "success"}
           onChange={onChangeVersion}
         />
       </Box>
       <CompileStatus
-        status={getVersionsStatus == "error" ? "error" : compileStatus.status}
+        status={getVersionsStatus === "error" ? "error" : compileStatus.status}
         errorName={
-          getVersionsStatus == "error"
+          getVersionsStatus === "error"
             ? "fetching versions failed"
             : compileStatus.errorName
         }
         errorBody={compileStatus.errorBody}
+        onClickOpenError={onClickOpenError}
       />
     </Stack>
   );

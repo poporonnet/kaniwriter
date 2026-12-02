@@ -1,5 +1,49 @@
 # Changelog
 
+## [1.14.0](https://github.com/poporonnet/kaniwriter/compare/v1.13.0...v1.14.0) (2026-07-11)
+
+
+### Features
+
+* コンパイラのエラーメッセージをコードブロック内に表示するように変更 ([#1332](https://github.com/poporonnet/kaniwriter/issues/1332)) ([c7a7e0a](https://github.com/poporonnet/kaniwriter/commit/c7a7e0ac2cb8fb6c296509c60c9fe8cf189ea7f4))
+
+## [1.13.0](https://github.com/poporonnet/kaniwriter/compare/v1.12.0...v1.13.0) (2026-07-01)
+
+
+### Features
+
+* 使用する Sentry の Organization を変更 ([#1297](https://github.com/poporonnet/kaniwriter/issues/1297)) ([d478860](https://github.com/poporonnet/kaniwriter/commit/d47886011cd710e469c24999ef6821cfdb1c6f81))
+* 複数バイナリの書き込みに対応 ([#1300](https://github.com/poporonnet/kaniwriter/issues/1300)) ([7399b2c](https://github.com/poporonnet/kaniwriter/commit/7399b2c3b86efc76df923a4dd73b4a4a8f12241b))
+
+## [1.12.0](https://github.com/poporonnet/kaniwriter/compare/v1.11.0...v1.12.0) (2026-06-16)
+
+
+### Features
+
+* **experimental:** RP2040 との接続時に Break 信号を送信する機能を実験的に追加 ([#1250](https://github.com/poporonnet/kaniwriter/issues/1250)) ([89faa9e](https://github.com/poporonnet/kaniwriter/commit/89faa9edb157257eebc226b03af7603ca0c30b9b))
+* 自動接続オプションがオンのときに、デバイスを接続すると自動的に通信が開始される機能を追加 ([#1249](https://github.com/poporonnet/kaniwriter/issues/1249)) ([4cb351d](https://github.com/poporonnet/kaniwriter/commit/4cb351d453fbd9259dba2bc5140b5374b783cd6a))
+
+## [1.11.0](https://github.com/poporonnet/kaniwriter/compare/v1.10.1...v1.11.0) (2026-04-09)
+
+
+### Features
+
+* ソースコードを表示した際に自動で画面内までスクロールされるように変更 ([#1169](https://github.com/poporonnet/kaniwriter/issues/1169)) ([60c0134](https://github.com/poporonnet/kaniwriter/commit/60c01343d0345d2401c6282f2760ef1bd42b9e0d))
+
+## [1.10.1](https://github.com/poporonnet/kaniwriter/compare/v1.10.0...v1.10.1) (2026-02-26)
+
+
+### Bug Fixes
+
+* RP2040のキーワードの変更 ([#1100](https://github.com/poporonnet/kaniwriter/issues/1100)) ([a939145](https://github.com/poporonnet/kaniwriter/commit/a939145a180930a0b7999e51da979404362134bf))
+
+## [1.10.0](https://github.com/poporonnet/kaniwriter/compare/v1.9.0...v1.10.0) (2026-01-06)
+
+
+### Features
+
+* 書き込みターゲットにRP2040を追加 ([#1012](https://github.com/poporonnet/kaniwriter/issues/1012)) ([c85a253](https://github.com/poporonnet/kaniwriter/commit/c85a253d16ed10920017d6d0aedd78044b80bd82))
+
 ## [1.9.0](https://github.com/poporonnet/kaniwriter/compare/v1.8.1...v1.9.0) (2025-12-25)
 
 

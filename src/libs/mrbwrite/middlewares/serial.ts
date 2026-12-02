@@ -1,6 +1,6 @@
-import { Failure, Result, Success } from "libs/result";
-import { MrbwriteMiddleware } from "../middleware";
-import { MrbwriteProfile } from "../profile";
+import { Failure, type Result, Success } from "#/libs/result";
+import type { MrbwriteMiddleware } from "../middleware";
+import type { MrbwriteProfile } from "../profile";
 
 export class MrbwriteSerialMiddleware
   implements MrbwriteMiddleware<SerialPort>
@@ -153,6 +153,26 @@ export class MrbwriteSerialMiddleware
         }
       }
       reader.releaseLock();
+    }
+
+    return Success.value(undefined);
+  }
+
+  // FIXME: 仮実装
+  async sendBreak(): Promise<Result<void, Error>> {
+    const port = this.port;
+    if (!port) {
+      return Failure.error("No port.");
+    }
+
+    try {
+      await port.setSignals({ break: true });
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      if (port.connected) {
+        await port.setSignals({ break: false });
+      }
+    } catch (error) {
+      return Failure.error("Failed to send break signal.", { cause: error });
     }
 
     return Success.value(undefined);

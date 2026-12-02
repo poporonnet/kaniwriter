@@ -1,6 +1,6 @@
 import { CloseIcon, Group, Modal, Radio, useMantineTheme } from "@mantine/core";
-import { Target } from "libs/mrbwrite/controller";
 import { useTranslation } from "react-i18next";
+import type { Target } from "#/libs/mrbwrite/controller";
 import { TargetCard } from "./TargetCard";
 import { targets } from "./TargetSelector";
 

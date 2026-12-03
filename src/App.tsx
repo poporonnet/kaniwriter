@@ -6,8 +6,6 @@ import {
   MantineProvider,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import { CssBaseline } from "@mui/joy";
-import { CssVarsProvider, extendTheme } from "@mui/joy/styles";
 import { IconContext } from "react-icons";
 import { Layout } from "#/layouts/layout";
 import { Home } from "#/pages/home";
@@ -15,14 +13,6 @@ import { shikiAdapter } from "#/utils/shikiAdapter";
 import "@mantine/core/styles.css";
 import "@mantine/code-highlight/styles.css";
 import "@mantine/notifications/styles.css";
-
-const theme = extendTheme({
-  fontFamily: {
-    display: "Inter, 'Kosugi Maru', system-ui, Avenir, Helvetica, Arial",
-    body: "Inter, 'Kosugi Maru', system-ui, Avenir, Helvetica, Arial",
-    code: "'Noto Sans Mono', monospace",
-  },
-});
 
 const mantineTheme = createTheme({
   fontFamily: "Inter, 'Kosugi Maru', system-ui, Avenir, Helvetica, Arial",
@@ -97,28 +87,27 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--mantine-color-disabled": theme.colors.neutral[1],
     "--mantine-color-disabled-color": theme.colors.neutral[4],
     "--mantine-color-placeholder": theme.colors.neutral[5],
-    "--text-lh": "1.5", // TODO: Mantineへの移行が完了したらデフォルトに戻す
+    "--mantine-color-text": theme.colors.neutral[7],
+    "--text-lh": "1.5",
   },
   dark: {
     "--mantine-color-disabled": theme.colors.neutral[1],
     "--mantine-color-disabled-color": theme.colors.neutral[4],
     "--mantine-color-placeholder": theme.colors.neutral[5],
-    "--text-lh": "1.5", // TODO: Mantineへの移行が完了したらデフォルトに戻す
+    "--mantine-color-text": theme.colors.neutral[7],
+    "--text-lh": "1.5",
   },
 });
 
 export const App = () => (
-  <CssVarsProvider theme={theme}>
-    <CssBaseline />
-    <MantineProvider theme={mantineTheme} cssVariablesResolver={resolver}>
-      <CodeHighlightAdapterProvider adapter={shikiAdapter}>
-        <Notifications limit={1} containerWidth="22rem" />
-        <IconContext.Provider value={{ size: "1.5rem" }}>
-          <Layout>
-            <Home />
-          </Layout>
-        </IconContext.Provider>
-      </CodeHighlightAdapterProvider>
-    </MantineProvider>
-  </CssVarsProvider>
+  <MantineProvider theme={mantineTheme} cssVariablesResolver={resolver}>
+    <CodeHighlightAdapterProvider adapter={shikiAdapter}>
+      <Notifications limit={1} containerWidth="22rem" />
+      <IconContext.Provider value={{ size: "1.5rem" }}>
+        <Layout>
+          <Home />
+        </Layout>
+      </IconContext.Provider>
+    </CodeHighlightAdapterProvider>
+  </MantineProvider>
 );

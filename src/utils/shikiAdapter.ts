@@ -1,13 +1,12 @@
 import type { CodeHighlightAdapter } from "@mantine/code-highlight";
 import { transformerNotationErrorLevel } from "@shikijs/transformers";
-import {
-  createHighlighterCore,
-  createJavaScriptRegexEngine,
-  type HighlighterCore,
-} from "shiki";
+import type { HighlighterCore } from "shiki";
 import { transformerErrorMessage } from "./shikiTransformer";
 
 async function createShikiHighlighter() {
+  const { createHighlighterCore, createJavaScriptRegexEngine } = await import(
+    "shiki"
+  );
   return createHighlighterCore({
     langs: [import("@shikijs/langs-precompiled/ruby")],
     themes: [import("@shikijs/themes/github-light")],

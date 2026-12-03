@@ -43,7 +43,7 @@ export const TargetSelectModal = ({
       >
         <ModalClose variant="plain" sx={{ m: 0.5 }} />
         <Typography sx={{ textAlign: "center" }}>
-          {t("書き込みターゲットを選択してください")}
+          {t("書き込みターゲットを選択してください。")}
         </Typography>
         <RadioGroup
           orientation="horizontal"

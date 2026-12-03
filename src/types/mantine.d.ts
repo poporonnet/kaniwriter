@@ -1,10 +1,4 @@
-import {
-  type DefaultMantineColor,
-  DefaultMantineSize,
-  type MantineColorsTuple,
-  MantineThemeColorsOverride,
-  MantineThemeSizesOverride,
-} from "@mantine/core";
+import type { DefaultMantineColor } from "@mantine/core";
 
 type CustomColors =
   | "danger"

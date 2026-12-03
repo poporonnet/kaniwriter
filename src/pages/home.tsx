@@ -1,4 +1,4 @@
-import { Flex, Stack } from "@mantine/core";
+import { Button, Flex, Stack } from "@mantine/core";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CommandInput } from "#/components/CommandInput";
@@ -131,9 +131,12 @@ export const Home = () => {
             {target === "RP2040" && (
               <Button
                 onClick={() => method.sendBreak()}
-                variant="outlined"
-                color="neutral"
-                size="sm"
+                variant="outline"
+                c="neutral.7"
+                color="neutral.3"
+                px="sm"
+                bdrs="6px"
+                lh="1.3125rem"
               >
                 Break
               </Button>

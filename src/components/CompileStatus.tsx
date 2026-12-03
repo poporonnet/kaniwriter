@@ -26,6 +26,7 @@ export const CompileStatus = ({
       w="100%"
       justify="center"
       pos="relative"
+      lh="1.5rem"
     >
       {status === "idle" && (
         <>
@@ -75,6 +76,7 @@ export const CompileStatus = ({
               p="0.2rem 0"
               bd={0}
               bdrs="md"
+              w="100%"
               styles={{
                 label: {
                   textWrap: "wrap",

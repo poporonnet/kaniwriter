@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxProps, Text } from "@mantine/core";
+import { Checkbox, type CheckboxProps, Text } from "@mantine/core";
 import { MdOutlineCheck as OutlineCheckIcon } from "react-icons/md";
 
 const CheckboxIcon: CheckboxProps["icon"] = ({ className }) => (
@@ -24,7 +24,7 @@ export const OptionCheckbox = ({
     onChange={(ev) => setValue(ev.currentTarget.checked)}
     checked={value}
     label={
-      <Text c="black" inline>
+      <Text c="neutral.8" inline>
         {label}
       </Text>
     }

@@ -1,7 +1,4 @@
-import {
-  type CodeHighlightAdapter,
-  createShikiAdapter,
-} from "@mantine/code-highlight";
+import type { CodeHighlightAdapter } from "@mantine/code-highlight";
 import { transformerNotationErrorLevel } from "@shikijs/transformers";
 import {
   createHighlighterCore,
@@ -18,8 +15,7 @@ async function createShikiHighlighter() {
   });
 }
 
-export const shikiAdapter = createShikiAdapter(() => createShikiHighlighter());
-export const shikiAdapter2: CodeHighlightAdapter = {
+export const shikiAdapter: CodeHighlightAdapter = {
   loadContext: createShikiHighlighter,
   getHighlighter: (ctx: HighlighterCore | undefined) => {
     if (!ctx) {
@@ -28,8 +24,8 @@ export const shikiAdapter2: CodeHighlightAdapter = {
     return ({ code, language, colorScheme }) => ({
       isHighlighted: true,
       highlightedCode: ctx.codeToHtml(code, {
-        lang: language,
-        theme: "github-light",
+        lang: language ?? "",
+        theme: colorScheme,
         mergeWhitespaces: false,
         transformers: [
           transformerNotationErrorLevel(),

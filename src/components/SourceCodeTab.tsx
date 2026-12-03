@@ -1,11 +1,9 @@
 import { CodeHighlight } from "@mantine/code-highlight";
 import { Box, Button, Card, Title } from "@mantine/core";
-import { transformerNotationErrorLevel } from "@shikijs/transformers";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SourceCodeCopyButton } from "#/components/SourceCodeCopyButton";
 import { embedError } from "#/utils/shikiEmbedError";
-import { transformerErrorMessage } from "#/utils/shikiTransformer";
 
 interface CodeProps {
   source: { code: string; error?: string };
@@ -21,6 +19,10 @@ export const SourceCodeTab = ({
   disable,
 }: CodeProps) => {
   const [t] = useTranslation();
+  const notatedCode = useMemo(
+    () => embedError(source.code, source.error ?? ""), // エラーメッセージをソースコードに埋め込む
+    [source.code, source.error]
+  );
 
   const scroll = useCallback((instance: HTMLDivElement | null) => {
     instance?.scrollIntoView({
@@ -28,21 +30,6 @@ export const SourceCodeTab = ({
       block: "end",
     });
   }, []);
-  // ソースコードをシンタックスハイライト付きのHTMLに変換
-  useEffect(() => {
-    if (!highlighter) return;
-    const code = embedError(source.code, source.error ?? ""); // エラーメッセージをソースコードに埋め込む
-    const html = highlighter.codeToHtml(code, {
-      lang: "ruby",
-      theme: "github-light",
-      mergeWhitespaces: false,
-      transformers: [
-        transformerNotationErrorLevel(),
-        transformerErrorMessage(),
-      ],
-    });
-    setHtml(html);
-  }, [source.code, source.error, highlighter]);
 
   return (
     <Card
@@ -74,7 +61,7 @@ export const SourceCodeTab = ({
           <SourceCodeCopyButton text={source.code} />
           <Box mah="30rem" style={{ overflow: "auto" }}>
             <CodeHighlight
-              code={source.code}
+              code={notatedCode}
               background="neutral.0"
               codeColorScheme="github-light"
               language="ruby"

@@ -24,7 +24,7 @@ export const TargetSelectModal = ({
     <Modal
       opened={open}
       onClose={() => setOpen(false)}
-      title={t("書き込みターゲットを選択してください")}
+      title={t("書き込みターゲットを選択してください。")}
       overlayProps={{
         backgroundOpacity: 0.25,
         color: theme.colors.neutral[7],

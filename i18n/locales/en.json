@@ -7,7 +7,7 @@
   "書き込み中にエラーが発生しました。": "An error occurred while writing.",
   "コンパイラバージョン": "Compiler version",
   "書き込みターゲットを選択": "Select a target to write",
-  "書き込みターゲットを選択してください": "Please select a target to write.",
+  "書き込みターゲットを選択してください。": "Please select a target to write.",
   "自動スクロール": "Auto scroll",
   "自動接続(Experimental)": "Auto connect (Experimental)",
   "接続": "Connect",
@@ -31,5 +31,8 @@
   "このブラウザはサポートされていません": "This Browser is Not Supported",
   "対応するブラウザを使ってください": "Your current browser does not support some of the features of this website.\nTo use all the features of this site, please use the latest version of Chrome, Edge, or Firefox.",
   "コピーする": "Copy",
-  "コピーしました": "Copied"
+  "コピーしました": "Copied",
+  "検証に失敗しました。": "Verification failed.",
+  "検証に成功しました。": "Verification succeeded.",
+  "プログラムは正しく書き込まれています。": "Program verified successfully."
 }

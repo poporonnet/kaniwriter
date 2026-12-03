@@ -1,11 +1,11 @@
-import type { Box } from "@mantine/core";
+import { Box } from "@mantine/core";
 import {
   MdOutlineCheckCircle as CheckCircleOutlineIcon,
   MdOutlineError as ErrorOutlineIcon,
   MdOutlineInfo as InfoOutlineIcon,
   MdOutlineWarningAmber as WarningAmberOutlineIcon,
 } from "react-icons/md";
-import { type NotificationColor } from "#/types/notification";
+import type { NotificationColor } from "#/types/notification";
 
 const iconMap: Record<NotificationColor, React.ElementType> = {
   success: CheckCircleOutlineIcon,

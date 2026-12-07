@@ -202,7 +202,7 @@ importers:
         version: 11.23.0
       anser:
         specifier: ^2.1.1
-        version: 2.3.5
+        version: 2.3.6
       i18next:
         specifier: ^27.0.0
         version: 27.2.10(typescript@7.0.2)
@@ -1045,8 +1045,8 @@ packages:
       oxc-transform-react:
         optional: true
 
-  anser@2.3.5:
-    resolution: {integrity: sha512-vcZjxvvVoxTeR5XBNJB38oTu/7eDCZlwdz32N1eNgpyPF7j/Z7Idf+CUwQOkKKpJ7RJyjxgLHCM7vdIK0iCNMQ==}
+  anser@2.3.6:
+    resolution: {integrity: sha512-isxDXhKcBDAQYCnFmpwAPr9SIRQkNOgBmJII8zBF/RxHwuYp4UE+9MY9rdboBCbZUCI6wKSThSQRmgvRNYU2tw==}
 
   babel-plugin-macros@3.1.0:
     resolution: {integrity: sha512-Cg7TFGpIr01vOQNODXOOaGz2NpCU5gl8x1qJFbb6hbZxR7XrcE2vtbAsTAbJ7/xwJtUuJEw8K8Zr/AE0LHlesg==}
@@ -2174,7 +2174,7 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.1(@types/node@26.6.11)
 
-  anser@2.3.5: {}
+  anser@2.3.6: {}
 
   babel-plugin-macros@3.1.0:
     dependencies:

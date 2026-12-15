@@ -11,7 +11,7 @@
     "ci": "tsc && biome ci",
     "test:e2e": "playwright test"
   },
-  "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a",
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
   "dependencies": {
     "@mantine/code-highlight": "^8.3.14",
     "@mantine/core": "^8.3.10",
@@ -27,12 +27,12 @@
     "react-icons": "^5.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.57.0",
     "@shikijs/langs-precompiled": "^4.0.0",
     "@shikijs/themes": "^4.0.0",
     "@shikijs/transformers": "^4.3.1",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/w3c-web-serial": "^1.0.6",

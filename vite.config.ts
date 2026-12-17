@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       sourcemap: isSentryEnabled,
       rolldownOptions: {
         output: {
-          advancedChunks: {
+          codeSplitting: {
             groups: [
               {
                 test: /node_modules\/react/,

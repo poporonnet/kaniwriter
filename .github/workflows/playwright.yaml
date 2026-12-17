@@ -30,8 +30,8 @@ jobs:
     - name: Upload report
       id: upload-report
       if: ${{ !cancelled() }}
+      shell: bash
       run: |
-        set -euo pipefail
         pnpm dlx wrangler versions upload --assets=playwright-report --name=kaniwriter-playwright --compatibility-date=2025-12-22 | tee .wrangler-output.log
         url=$(grep -oP '^Version Preview URL: \K.+$' .wrangler-output.log)
         echo "deployment-url=$url" >> $GITHUB_OUTPUT

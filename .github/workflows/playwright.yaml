@@ -29,12 +29,15 @@ jobs:
         retention-days: 30
     - name: Upload report
       id: upload-report
-      uses: cloudflare/wrangler-action@v4
       if: ${{ !cancelled() }}
-      with:
-        accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        command: versions upload --assets=playwright-report --name=kaniwriter-playwright --compatibility-date=2025-12-22
+      run: |
+        set -euo pipefail
+        pnpm dlx wrangler versions upload --assets=playwright-report --name=kaniwriter-playwright --compatibility-date=2025-12-22 | tee .wrangler-output.log
+        url=$(grep -oP '^Version Preview URL: \K.+$' .wrangler-output.log)
+        echo "deployment-url=$url" >> $GITHUB_OUTPUT
+      env:
+        CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     - name: Create comment
       if: ${{ !cancelled() }}
       run: |

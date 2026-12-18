@@ -22,8 +22,8 @@ export default defineConfig(({ mode }) => {
                 name: "react",
               },
               {
-                test: /node_modules\/@mui\/joy/,
-                name: "@mui/joy",
+                test: /node_modules\/@mantine/,
+                name: "@mantine",
               },
             ],
           },

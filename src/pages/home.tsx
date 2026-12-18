@@ -1,4 +1,4 @@
-import { Box, Button } from "@mui/joy";
+import { Button, Flex, Stack } from "@mantine/core";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CommandInput } from "#/components/CommandInput";
@@ -109,50 +109,17 @@ export const Home = () => {
   return (
     <>
       <UnsupportedBrowserModal defaultOpen={!isSupported} />
-      <Box
-        sx={{
-          display: "flex",
-          width: "100%",
-          minWidth: "30rem",
-          maxWidth: "65rem",
-          flexGrow: "1",
-          gap: "1rem",
-          alignSelf: "center",
-          minHeight: "35rem",
-        }}
-      >
-        <Box
-          sx={{
-            width: "15rem",
-            minWidth: "15rem",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "1.5rem",
-          }}
-        >
+      <Flex w="100%" miw="30rem" maw="65rem" mih="35rem" flex={1} gap="1rem">
+        <Stack w="15rem" miw="15rem" gap="1.5rem" align="center">
           <CompilerCard onClickOpenError={() => setSourceCodeOpened(true)} />
           <TargetSelector />
           <OptionList />
-        </Box>
-        <Box
-          sx={{
-            minWidth: "25rem",
-            display: "flex",
-            flexDirection: "column",
-            flexGrow: "1",
-            gap: "1rem",
-          }}
-        >
+        </Stack>
+
+        <Stack miw="25rem" flex={1} gap="1rem">
           <Log log={log} autoScroll={option.autoScroll} />
           <ControlButtons />
-          <Box
-            sx={{
-              display: "flex",
-              gap: "1rem",
-              justifyContent: "right",
-            }}
-          >
+          <Flex gap="1rem" justify="right">
             <CommandInput
               onSubmit={(command) =>
                 method.sendCommand(command, {
@@ -164,16 +131,19 @@ export const Home = () => {
             {target === "RP2040" && (
               <Button
                 onClick={() => method.sendBreak()}
-                variant="outlined"
-                color="neutral"
-                size="sm"
+                variant="outline"
+                c="neutral.7"
+                color="neutral.3"
+                px="sm"
+                bdrs="6px"
+                lh="1.3125rem"
               >
                 Break
               </Button>
             )}
-          </Box>
-        </Box>
-      </Box>
+          </Flex>
+        </Stack>
+      </Flex>
       <SourceCodeTab
         source={{
           code: sourceCode.at(0) ?? "",

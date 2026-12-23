@@ -17,10 +17,10 @@
 
 ## 環境構築 (初回のみ)
 
-- [Node.js (LTS)](https://nodejs.org) をインストールしてください
+- [mise](https://mise.jdx.dev/)をインストールしてください
 - 以下のコマンドを実行してください
   ```bash
-  corepack enable
+  mise i
   pnpm i
   ```
 - 以下のコマンドで開発用サーバを起動してください

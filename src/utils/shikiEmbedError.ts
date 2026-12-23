@@ -20,8 +20,11 @@ export const embedError = (sourceCode: string, error: string) => {
   const column = clamp(0, Infinity)(parseInt(groups.column, 10));
   const text = lines.at(line - 1);
   if (text == null) return sourceCode;
+
+  // INFO: mrbcのバグで、エラーの列番号がインデントを無視した値になる場合がある(mrbc4.1で解消済み)
+  // 4.1以前と以後で一貫した対応ができないためここでの対処はしない
   lines[line - 1] =
-    `${text} // [!code error]\n// [!code errorMessage:${column + indentDepth} ${groups.message}]`;
+    `${text} // [!code error]\n// [!code errorMessage:${column} ${groups.message}]`;
 
   return lines.join("\n");
 };

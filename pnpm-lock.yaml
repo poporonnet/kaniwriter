@@ -224,13 +224,13 @@ importers:
         version: 2.6.11
       '@shikijs/langs-precompiled':
         specifier: ^4.0.0
-        version: 4.8.1
+        version: 4.8.2
       '@shikijs/themes':
         specifier: ^4.0.0
-        version: 4.8.1
+        version: 4.8.2
       '@shikijs/transformers':
         specifier: ^4.3.1
-        version: 4.8.1
+        version: 4.8.2
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
@@ -248,7 +248,7 @@ importers:
         version: 6.3.1(vite@8.4.5(@types/node@26.6.12))
       shiki:
         specifier: ^4.0.0
-        version: 4.8.1
+        version: 4.8.2
       typescript:
         specifier: ^7.0.0
         version: 7.1.2
@@ -835,36 +835,36 @@ packages:
     resolution: {integrity: sha512-OnDzCAoLw1viNuJrD8zsd/Cc1/fKc9qQgSQlpX5LQAUM07NcTLO4jo/k44DBNE4cR+Eq7q7RuSfXFjarNhIB6A==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@shikijs/core@4.8.1':
-    resolution: {integrity: sha512-YBq5i/Lv1prcHC8wWPMOkwNgnf1x3W1j6KHfILYSmE1ccH/+9vn5K15nrI/K87kocmG7vEPafVjQyG0+Jd+rZg==}
+  '@shikijs/core@4.8.2':
+    resolution: {integrity: sha512-rMESIYZqufQXLjyBv2L+wZyXLmzS7/GEs0+XMCbiVO9jEBSYWWXZ83HZvCMtJPyrDQ0yQgUafBGQQa2//Hd9Rg==}
     engines: {node: '>=20'}
 
-  '@shikijs/engine-javascript@4.8.1':
-    resolution: {integrity: sha512-d5wvoRyCI6DoKm4yo20HYJ4MqCeA3T+f4J6dlWKegM/O7dvqDjCDdAGnGvFMgJ0DBiVqSlJdHNHSUwYRzKRiyA==}
+  '@shikijs/engine-javascript@4.8.2':
+    resolution: {integrity: sha512-tcSrfkfTyEhDWTQfELVwN44Mnn0oDsjJ0mPEZlblkw7h+zlwusImgMnPqXHclwtoKBaClXJzgWLJj1BUPHarbQ==}
     engines: {node: '>=20'}
 
-  '@shikijs/engine-oniguruma@4.8.1':
-    resolution: {integrity: sha512-kWmTWh/N4XpJEh0DVQijJ7nwv9t/nQt/oEEz7Am0+/KCbJrdhvlKXvUlMIfCXOeDYT751QTCiZjbRmhyD8HePg==}
+  '@shikijs/engine-oniguruma@4.8.2':
+    resolution: {integrity: sha512-gmzIrXk7LHQR7X8OzvLy18KKPNEPMySj9DRuwDWNJCEYCEpzBClj916FJBEPGo82tjWBiAT1LIWIvIsIbRC91Q==}
     engines: {node: '>=20'}
 
-  '@shikijs/langs-precompiled@4.8.1':
-    resolution: {integrity: sha512-UwQZC+FzTui63rnDTnQ/ggGFAmIwD/7e+yeoZ+eQQX2DUXdUqaQKCf7IoSwRtVKTiY+JthO6MsNJVYVLU8mIZA==}
+  '@shikijs/langs-precompiled@4.8.2':
+    resolution: {integrity: sha512-xJjeULuNm7eoNwGn3p2lV63KpUqL3MACs+00MVQp8NGadMsSf5NWmp8i+4T0y5L1E70h7yAS7gQjnzH0XmDyIQ==}
     engines: {node: '>=20'}
 
-  '@shikijs/langs@4.8.1':
-    resolution: {integrity: sha512-yPYnMpv8jFZE7lU/HWU1W1Iols2BsGr5D2ElAG76UrAN1HI5Ykmbkam8fe3QeUplT7t5YUIvFMKNg1i9cVKDkg==}
+  '@shikijs/langs@4.8.2':
+    resolution: {integrity: sha512-DwvaeTvHw9wx3FpM6rhNWomAHaf2NdaLgip2vQPGPzisNBUdhw0M4Emg1ZxoqRRQ3KxrvEDdGcFiMgSxo6/0ow==}
     engines: {node: '>=20'}
 
-  '@shikijs/primitive@4.8.1':
-    resolution: {integrity: sha512-p/dSK82X4yCaxn9uBbkrNK+5882u33H0orWKpigygh4hbjK4Z1TTgHtLHVQth40OzLO/adaLmzDZBi5EV9QVvQ==}
+  '@shikijs/primitive@4.8.2':
+    resolution: {integrity: sha512-ZN7mPn4grhOTThKby24l8YcztnZ7WRxTTI3SNTGsdLN6htm6RCy4eA2EstpeMdP785lDNQUCN5AUIl/y6PJUrA==}
     engines: {node: '>=20'}
 
-  '@shikijs/themes@4.8.1':
-    resolution: {integrity: sha512-C15XM0dBqwPY7leOrqnjJbkcgiHEiWan7Ef1F4PG+o2nQqnJsdzGHz/Uq+OKpudQQM+Q+vDMqAbNu8mBS1XJYw==}
+  '@shikijs/themes@4.8.2':
+    resolution: {integrity: sha512-8B2Q36LFX7PoESCpaa72sf/xjLp3rCgji2i6KYLu3rDZqQ9Y3ZZZaahWDxxLp/uT5twpigBWnzY3ld829KrLzQ==}
     engines: {node: '>=20'}
 
-  '@shikijs/transformers@4.8.1':
-    resolution: {integrity: sha512-eiCSJ45hbMf5xSuLU9ikhYJNkAXGQ/9LUp3GhNOc3qUL6vQSkqATXumu3JCPOKDFd8AKb+i5LZQnbdxvTmg90g==}
+  '@shikijs/transformers@4.8.2':
+    resolution: {integrity: sha512-/r/uv/JAojlDSNktrcm5VyMVrZxulW6dj3v8orvqSoM8f07UBxmD5VYi1uO4C3m380c7Q7b7PnJIwC5Vu8CeFQ==}
     engines: {node: '>=20'}
     peerDependencies:
       colorjs.io: ^0.6.0 || ^0.7.0
@@ -872,8 +872,8 @@ packages:
       colorjs.io:
         optional: true
 
-  '@shikijs/types@4.8.1':
-    resolution: {integrity: sha512-tdB63B8mVRHFSmsow19oa2lpO5GWkVqILAVC3mxnkFeiA7FjcOc1WLDcKqUzNpeXA+uHHMRQpWV5AJeNXfzXDw==}
+  '@shikijs/types@4.8.2':
+    resolution: {integrity: sha512-j1C8J7ZlbQSzjye9hN28dYqO5NZw4D3ri8MQ8GdAThSqpk7Ib1QEKaV6s9LB3RZJfwFGeH4CGnaIWX8pBG90yA==}
     engines: {node: '>=20'}
 
   '@shikijs/vscode-textmate@10.1.0':
@@ -1442,8 +1442,8 @@ packages:
     engines: {node: '>=20.0'}
     hasBin: true
 
-  shiki@4.8.1:
-    resolution: {integrity: sha512-VERzm6K6UsDH8UyDmthoD6pdpKupJdMXyTjlDjmXohtvJry2nq6UfD9kVvYpaiCrnKXNzypQKr+BCOzAD9X+Zw==}
+  shiki@4.8.2:
+    resolution: {integrity: sha512-2lIsVqVzjo8jWNhjCFl1RHKDtDahUz/NhiTKxbOgGb708zUXQOaZDyYl84ADhYOo8KNnRmhp9rP9dsUNCffIqA==}
     engines: {node: '>=20'}
 
   source-map-js@1.3.0:
@@ -2031,50 +2031,50 @@ snapshots:
       - rollup
       - webpack
 
-  '@shikijs/core@4.8.1':
+  '@shikijs/core@4.8.2':
     dependencies:
-      '@shikijs/primitive': 4.8.1
-      '@shikijs/types': 4.8.1
+      '@shikijs/primitive': 4.8.2
+      '@shikijs/types': 4.8.2
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
       hast-util-to-html: 9.0.7
 
-  '@shikijs/engine-javascript@4.8.1':
+  '@shikijs/engine-javascript@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
       '@shikijs/vscode-textmate': 10.1.0
       oniguruma-to-es: 4.3.6
 
-  '@shikijs/engine-oniguruma@4.8.1':
+  '@shikijs/engine-oniguruma@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
       '@shikijs/vscode-textmate': 10.1.0
 
-  '@shikijs/langs-precompiled@4.8.1':
+  '@shikijs/langs-precompiled@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
       oniguruma-to-es: 4.3.6
 
-  '@shikijs/langs@4.8.1':
+  '@shikijs/langs@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
 
-  '@shikijs/primitive@4.8.1':
+  '@shikijs/primitive@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
 
-  '@shikijs/themes@4.8.1':
+  '@shikijs/themes@4.8.2':
     dependencies:
-      '@shikijs/types': 4.8.1
+      '@shikijs/types': 4.8.2
 
-  '@shikijs/transformers@4.8.1':
+  '@shikijs/transformers@4.8.2':
     dependencies:
-      '@shikijs/core': 4.8.1
-      '@shikijs/types': 4.8.1
+      '@shikijs/core': 4.8.2
+      '@shikijs/types': 4.8.2
 
-  '@shikijs/types@4.8.1':
+  '@shikijs/types@4.8.2':
     dependencies:
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
@@ -2547,14 +2547,14 @@ snapshots:
 
   sentry@0.50.0: {}
 
-  shiki@4.8.1:
+  shiki@4.8.2:
     dependencies:
-      '@shikijs/core': 4.8.1
-      '@shikijs/engine-javascript': 4.8.1
-      '@shikijs/engine-oniguruma': 4.8.1
-      '@shikijs/langs': 4.8.1
-      '@shikijs/themes': 4.8.1
-      '@shikijs/types': 4.8.1
+      '@shikijs/core': 4.8.2
+      '@shikijs/engine-javascript': 4.8.2
+      '@shikijs/engine-oniguruma': 4.8.2
+      '@shikijs/langs': 4.8.2
+      '@shikijs/themes': 4.8.2
+      '@shikijs/types': 4.8.2
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
 
